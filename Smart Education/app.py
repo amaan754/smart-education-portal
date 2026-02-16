@@ -1,15 +1,4 @@
-# ...existing imports and app/db initialization...
 
-
-# ...existing imports and app/db initialization...
-
-# Place these routes after app and db are defined
-
-# Delete all schedule for a teacher
-# (PASTE BELOW APP INITIALIZATION)
-
-# Delete a timetable (batch)
-# (PASTE BELOW APP INITIALIZATION)
 
 from flask import Flask, render_template, redirect, url_for, request, flash, send_file
 from flask_sqlalchemy import SQLAlchemy
@@ -232,7 +221,7 @@ def create_teacher():
 # ----------------------
 # Teacher Dashboard (NEW)
 # ----------------------
-# Utility: Transform teacher_schedule to a day-wise, period-wise table for display
+
 def get_teacher_schedule_table(teacher_schedule):
     # Days in order
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
@@ -455,3 +444,4 @@ if __name__ == '__main__':
             db.session.add(User(username='student', password=generate_password_hash('student123'), role='student'))
         db.session.commit()
     app.run(host='0.0.0.0', port=5000, debug=True)
+
