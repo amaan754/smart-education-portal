@@ -1,0 +1,46 @@
+<div class="table-responsive">
+<table class="table table-hover table-bordered mb-0">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Description</th>
+            {% if can_edit %}<th>Actions</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.date }}</td>
+            <td>{{ item.description }}</td>
+            {% if can_edit %}
+            <td>
+                <form method="post" action="/delete_memo" class="d-inline">
+                    <input type="hidden" name="memo_type" value="{{ memo_type }}">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+                <a href="/edit_memo?memo_type={{ memo_type }}&item_id={{ item.id }}" class="btn btn-warning btn-sm">Edit</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+        {% if can_edit %}
+        <tr>
+            <form method="post" action="/add_memo">
+        </tbody>
+    </table>
+</div>
+                <td><input type="text" name="title" class="form-control" required></td>
+                <td><input type="date" name="date" class="form-control" required></td>
+                <td><input type="text" name="description" class="form-control"></td>
+                <td>
+                    <input type="hidden" name="memo_type" value="{{ memo_type }}">
+                    <button type="submit" class="btn btn-success btn-sm">Add</button>
+                </td>
+            </form>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>

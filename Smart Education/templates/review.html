@@ -1,0 +1,55 @@
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+            url('https://images.unsplash.com/photo-1465101178521-c1a9136a3b99?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+{% extends 'base.html' %}
+{% block title %}Review Timetables{% endblock %}
+{% block content %}
+<h2 class="mb-4">Review/Approval Workflow</h2>
+{% for idx, entry in enumerate(selected_timetables) %}
+<div class="card mb-3">
+    <h5>Submitted by: {{ entry.user }}</h5>
+    {% for batch in entry.timetable %}
+        <b>{{ batch.batch }}</b>
+        <div class="table-responsive mb-2">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        {% for i in range(batch.schedule[0].classes|length) %}
+                        <th>Period {{ i+1 }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for day in batch.schedule %}
+                    <tr>
+                        <td>{{ day.day }}</td>
+                        {% for cls in day.classes %}
+                        <td>{{ cls.subject }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endfor %}
+    <p>Status: <strong>{{ entry.status }}</strong></p>
+    {% if entry.status == 'Pending' %}
+    <form method="post" action="/approve_timetable" class="d-inline">
+        <input type="hidden" name="idx" value="{{ entry.id }}">
+        <button class="btn btn-success btn-sm">Approve</button>
+    </form>
+    <form method="post" action="/suggest_rearrangement" class="d-inline">
+        <input type="hidden" name="idx" value="{{ entry.id }}">
+        <button class="btn btn-warning btn-sm">Suggest Rearrangement</button>
+    </form>
+    {% endif %}
+</div>
+{% endfor %}
+<a href='/dashboard' class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

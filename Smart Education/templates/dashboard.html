@@ -1,0 +1,57 @@
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+            url('https://images.unsplash.com/photo-1465101178521-c1a9136a3b99?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ user }}!</h2>
+<h3>Enter Timetable Parameters</h3>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Number of classrooms</label>
+        <input type="number" class="form-control" name="num_classrooms" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Number of batches</label>
+        <input type="number" class="form-control" name="num_batches" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Number of subjects</label>
+        <input type="number" class="form-control" name="num_subjects" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Names of subjects (comma separated)</label>
+        <input type="text" class="form-control" name="subject_names" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Max classes per day</label>
+        <input type="number" class="form-control" name="max_classes_per_day" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Classes per subject per week (comma separated)</label>
+        <input type="text" class="form-control" name="classes_per_subject_per_week" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Number of faculties</label>
+        <input type="number" class="form-control" name="num_faculties" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Avg faculty leaves per month</label>
+        <input type="number" class="form-control" name="faculty_leaves" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Special classes (fixed slots, comma separated)</label>
+        <input type="text" class="form-control" name="special_classes">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Period Timings (comma separated, e.g. 9:00-10:00,10:00-11:00,...)</label>
+        <input type="text" class="form-control" name="period_timings" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+<a href="/logout" class="btn btn-secondary mt-3">Logout</a>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Student Memo{% endblock %}
+{% block content %}
+<style>
+  body {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+    background-size: cover;
+  }
+  .memo-main-card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(44,62,80,0.10);
+    padding: 2.5rem 2rem;
+    margin: 2rem auto;
+    max-width: 900px;
+    animation: fadeInUp 1.2s;
+    transition: background 0.5s, color 0.5s;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+<div class="memo-main-card">
+    <h2 class="mb-4">Student Memo</h2>
+    <div class="mb-3">
+        <a href="/student_dashboard" class="btn btn-secondary mb-3">Back to Dashboard</a>
+    </div>
+    <ul class="nav nav-tabs mb-3">
+      <li class="nav-item">
+        <a class="nav-link {% if memo_type=='assignments' %}active{% endif %}" href="?memo_type=assignments">Assignments</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if memo_type=='exams' %}active{% endif %}" href="?memo_type=exams">Exams</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if memo_type=='backlog' %}active{% endif %}" href="?memo_type=backlog">Backlog</a>
+      </li>
+    </ul>
+    <div>
+        {% include 'memo_table.html' with context %}
+    </div>
+</div>
+{% endblock %}

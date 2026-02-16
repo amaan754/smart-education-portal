@@ -1,0 +1,314 @@
+
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+            url('https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+        background-size: cover;
+    }
+    @keyframes bgfade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+    text-align: center;
+    text-shadow: 1px 2px 8px #191654, 0 1px 0 #000;
+    animation: fadeInDown 1s;
+    }
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .modern-btn {
+    border-radius: 14px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0.5rem;
+    background: linear-gradient(90deg, #43c6ac 0%, #191654 100%);
+    color: #fff !important;
+    border: none;
+    box-shadow: 0 4px 16px rgba(67,198,172,0.15);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 1px 2px #191654;
+    }
+    .modern-btn:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 8px 32px rgba(67,198,172,0.25);
+        background: linear-gradient(90deg, #191654 0%, #43c6ac 100%);
+    }
+    .modern-card {
+    background: rgba(255,255,255,0.98);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(44,62,80,0.10);
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1.2s;
+    transition: background 0.5s, color 0.5s;
+    color: #191654;
+    }
+    /* Removed night mode card style */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .modern-table {
+        table-layout: fixed;
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(13,38,76,0.06);
+        background: #fff;
+    }
+    .modern-table th {
+        padding: 0.9rem 0.6rem;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(90deg, #43c6ac 0%, #191654 100%);
+        text-align: center;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .modern-table td {
+        padding: 0.9rem 0.6rem;
+        font-size: 0.98rem;
+        color: #222;
+        text-align: center;
+        vertical-align: middle;
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        background: rgba(245,247,250,0.95);
+    }
+    .modern-table tbody tr:nth-child(even) td {
+        background: rgba(240,243,255,0.8);
+    }
+    .modern-select {
+        border-radius: 12px;
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+        border: 1px solid #bfc9d9;
+        margin-bottom: 1rem;
+        transition: border 0.2s;
+    }
+    .modern-select:focus {
+        border: 1.5px solid #43c6ac;
+        outline: none;
+    }
+    .dashboard-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+        gap: 0.5rem;
+    }
+    .logout-btn {
+        background: linear-gradient(90deg, #ff758c 0%, #ff7eb3 100%);
+    }
+    .logout-btn:hover {
+        background: linear-gradient(90deg, #ff7eb3 0%, #ff758c 100%);
+    }
+    @media (max-width: 600px) {
+        .modern-card { padding: 1.2rem 0.5rem; }
+        .dashboard-title { font-size: 2rem; }
+    }
+</style>
+
+<div class="dashboard-title">Admin Dashboard</div>
+<div class="dashboard-actions">
+<div class="modern-card mb-4">
+    <h4 class="mb-3" style="color:#191654; font-weight:700;">Create Teacher Account</h4>
+    <form method="post" action="/create_teacher">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Username</label>
+            <input type="text" name="username" class="form-control" placeholder="Enter Teacher Username" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+        </div>
+        <button class="modern-btn w-100" type="submit"><i class="fa fa-user-plus me-2"></i>Create Teacher</button>
+    </form>
+</div>
+    <a href="/profile" class="modern-btn btn-sm px-3 py-1"><i class="fa fa-user-edit me-2"></i>Change Username/Password</a>
+    <a href="/student_memo" class="modern-btn btn-sm px-3 py-1"><i class="fa fa-sticky-note me-2"></i>Manage Student Memo</a>
+</div>
+
+
+<div class="modern-card mb-4">
+    <h4 class="mb-3" style="color:#191654; font-weight:700;">Generate New Timetable (Batch/Student)</h4>
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Batch Name</label>
+            <input type="text" name="batch_name" class="form-control" placeholder="Enter Batch Name" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Subjects (comma separated)</label>
+            <input type="text" name="subjects" class="form-control" placeholder="Math,Physics,Chemistry" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Classes per Week (comma separated)</label>
+            <input type="text" name="classes_per_week" class="form-control" placeholder="4,3,3" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Max Classes per Day</label>
+            <input type="number" name="max_classes_per_day" class="form-control" value="4" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Period Timings (comma separated)</label>
+            <input type="text" name="period_timings" class="form-control" placeholder="9:00,10:00,11:00,12:00">
+        </div>
+        <button class="modern-btn w-100" type="submit"><i class="fa fa-plus me-2"></i>Generate Timetable</button>
+    </form>
+</div>
+
+<div class="modern-card mb-4">
+    <h4 class="mb-3" style="color:#191654; font-weight:700;">Assign/Update Teacher Schedule</h4>
+    <form method="post" action="/assign_teacher_schedule">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Teacher Username</label>
+            <select name="teacher_name" class="form-control" required>
+                <option value="" disabled selected>Select Teacher</option>
+                {% for t in teacher_users %}
+                <option value="{{ t.username }}">{{ t.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="table-responsive mb-3">
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        {% for p in range(1,6) %}
+                        <th>Period {{ p }}<br><small>Time</small></th>
+                        <th>Period {{ p }}<br><small>Subject</small></th>
+                        <th>Period {{ p }}<br><small>Class/Batch</small></th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for day in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] %}
+                    <tr>
+                        <td>{{ day }}<input type="hidden" name="days" value="{{ day }}"></td>
+                        {% for p in range(1,6) %}
+                        <td><input type="text" name="time_{{ day }}_{{ p }}" class="form-control" placeholder="09:00-10:00"></td>
+                        <td><input type="text" name="subject_{{ day }}_{{ p }}" class="form-control" placeholder="Subject"></td>
+                        <td><input type="text" name="class_{{ day }}_{{ p }}" class="form-control" placeholder="Class/Batch"></td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <button class="modern-btn w-100" type="submit"><i class="fa fa-plus me-2"></i>Assign/Update Schedule</button>
+    </form>
+</div>
+
+<h4 class="mb-3" style="color:#191654; font-weight:700;">Teacher Schedules</h4>
+<div class="row">
+    {% for teacher in teacher_schedules %}
+    <div class="col-md-6 mb-3">
+        <div class="modern-card p-3">
+            <h5 style="color:#43c6ac; font-weight:600;">{{ teacher.name }}</h5>
+            <div class="table-responsive d-flex justify-content-center mb-2">
+                <table class="table modern-table table-hover table-bordered align-middle" style="max-width:1200px; margin:0 auto;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:center; vertical-align:middle;" rowspan="2">Day</th>
+                            {% for p in range(1,6) %}
+                                <th colspan="2" style="text-align:center;">Period {{ p }}</th>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            {% for p in range(1,6) %}
+                                <th style="text-align:center;">Subject</th>
+                                <th style="text-align:center;">Time</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+                        {% for day in days %}
+                        <tr>
+                            <td style="text-align:center;"><b>{{ day }}</b></td>
+                            {% for p in range(1,6) %}
+                                {% set entry = teacher.schedule | selectattr('day', 'equalto', day) | selectattr('period', 'equalto', p) | list | first %}
+                                <td style="text-align:center; vertical-align:middle;">
+                                    {% if entry %}
+                                        <b>{{ entry.subject }}</b><br>
+                                        <span style="font-size:0.95em;">{{ entry.class_or_batch }}</span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td style="text-align:center; vertical-align:middle;">
+                                    {% if entry %}
+                                        <span style="font-size:0.95em; color:#333;">{{ entry.time }}</span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <form method="post" action="/delete_teacher_schedule" class="d-inline">
+                <input type="hidden" name="teacher_name" value="{{ teacher.name }}">
+                <button class="modern-btn btn-sm logout-btn"><i class="fa fa-trash me-1"></i>Delete All</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<h4 class="mb-3" style="color:#191654; font-weight:700;">Existing Timetables</h4>
+<div class="row">
+    {% for batch in timetables %}
+    <div class="col-md-6 mb-3">
+        <div class="modern-card p-3">
+            <h5 style="color:#43c6ac; font-weight:600;">{{ batch.batch }}</h5>
+            <div class="table-responsive d-flex justify-content-center mb-2">
+                <table class="table modern-table table-hover table-bordered align-middle" style="max-width:900px; margin:0 auto;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:center;">DAY</th>
+                            {% if batch.schedule and batch.schedule[0].classes %}
+                                {% for i in range(batch.schedule[0].classes|length) %}
+                                    <th style="text-align:center;">Period {{ i+1 }}</th>
+                                {% endfor %}
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for day in batch.schedule %}
+                            <tr>
+                                <td style="text-align:center;">{{ day.day }}</td>
+                                {% for cls in day.classes %}
+                                <td style="text-align:center;">{{ cls.subject }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <a href="/download_pdf?batch_name={{ batch.batch }}" class="modern-btn btn-sm"><i class="fa fa-file-pdf me-1"></i>Download PDF</a>
+            <form method="post" action="/delete_timetable" class="d-inline">
+                <input type="hidden" name="batch_name" value="{{ batch.batch }}">
+                <button class="modern-btn btn-sm logout-btn"><i class="fa fa-trash me-1"></i>Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

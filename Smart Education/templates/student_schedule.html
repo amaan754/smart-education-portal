@@ -1,0 +1,24 @@
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+            url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+{% extends 'base.html' %}
+{% block title %}Today's Schedule{% endblock %}
+{% block content %}
+<h2 class="mb-4">Today's Schedule for {{ batch }}</h2>
+
+<ul class="list-group">
+    {% for slot in today_schedule %}
+        <li class="list-group-item {% if slot.is_current %}active{% endif %}">
+            {{ slot.time }} - {{ slot.subject }}
+            {% if slot.is_current %}<span class="badge bg-warning text-dark">Current</span>{% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/dashboard" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

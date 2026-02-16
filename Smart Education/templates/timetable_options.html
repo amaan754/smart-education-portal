@@ -1,0 +1,39 @@
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+            url('https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+{% extends 'base.html' %}
+{% block title %}Timetable Options{% endblock %}
+{% block content %}
+<h2 class="mb-4">Timetable Options</h2>
+
+{% for idx, tt in enumerate(timetable_options) %}
+<div class="card mb-3">
+    <h5>Option {{ idx+1 }}</h5>
+    {% for batch in tt %}
+        <b>{{ batch.batch }}</b>
+        <ul>
+        {% for day in batch.schedule %}
+            <li><strong>{{ day.day }}:</strong>
+                <ul>
+                {% for cls in day.classes %}
+                    <li>{{ cls.time }} - {{ cls.subject }}</li>
+                {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+        </ul>
+        <form method="post" action="/select_timetable">
+            <input type="hidden" name="option" value="{{ idx }}">
+            <button type="submit" class="btn btn-success btn-sm">Select Option {{ idx+1 }}</button>
+        </form>
+    {% endfor %}
+</div>
+{% endfor %}
+
+<a href="/dashboard" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}
